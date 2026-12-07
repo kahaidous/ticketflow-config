@@ -1,4 +1,5 @@
 # Served by the Config Server to the application named "notification-service" only.
+# Copy this file to the GitHub configuration repository when the Config Server reads from there.
 # Only NON-SECRET values: the defaults below are the LOCAL DEVELOPMENT ones. In any other environment,
 # DB_USER / DB_PASSWORD come from environment variables (never from this file).
 
@@ -10,6 +11,7 @@ spring:
     password: ${DB_PASSWORD:ticketflow}
   jpa:
     hibernate:
+      # "update" creates and evolves the table at startup: fine for learning. Flyway migrations replace it later.
       ddl-auto: update
     # Do not keep a database connection open during the whole web request
     open-in-view: false
